@@ -21,8 +21,11 @@ Base: `http://127.0.0.1:8000/api/` em desenvolvimento. JSON UTF-8. Campos monet�
 | Minha conta | GET `conta/` | — |
 | Atualizar contato | PATCH `conta/` | first_name, email, telefone |
 | Trocar senha | POST `conta/senha/` | senha_atual, nova_senha |
+| Excluir a própria conta | POST `conta/excluir/` | senha_atual |
 
 Login retorna access e refresh. Renovar retorna um novo par e invalida o refresh anterior. Logout exige access e refresh pertencentes ao mesmo usuário; retorna 205 sem corpo. Após trocar senha, entre novamente em todos os dispositivos. O cliente não pode mudar seu próprio papel ou flags administrativas.
+
+A exclusão exige sessão autenticada e a senha atual de uma conta cliente ou lojista. Retorna 204 sem corpo após confirmar a transação. Pedidos em andamento são cancelados, os pedidos do cliente perdem o vínculo com a conta e os dados de entrega e observações são apagados. Ao excluir a conta de um lojista, a loja sai do catálogo e seus pedidos e agendamentos em andamento são cancelados. O app deve apagar a sessão local após receber 204.
 
 ## Loja e catálogo privado do lojista
 
