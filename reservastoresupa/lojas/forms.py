@@ -13,6 +13,7 @@ class LojaAdminForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["nome"].label = "Nome da loja"
+        self.fields["dono"].required = self.instance._state.adding or self.instance.dono_id is not None
         self.fields["dono"].label = "Usuário do dono"
         self.fields["dono"].help_text = "Selecione a conta do proprietário. Use o botão + para cadastrar um usuário, se necessário."
         self.fields["whatsapp"].required = True
