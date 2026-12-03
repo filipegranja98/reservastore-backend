@@ -42,7 +42,7 @@ class PickupTests(APITestCase):
 
     def test_delivery_requires_address_and_services_cannot_use_pickup(self):
         self.add()
-     self.assertEqual(self.client.post("/api/pedidos/",{"loja":self.l1.pk,"meio_pagamento":"pix"},format="json").status_code,400)
+        self.assertEqual(self.client.post("/api/pedidos/",{"loja":self.l1.pk,"meio_pagamento":"pix"},format="json").status_code,400)
         kind=TipoLoja.objects.create(nome="Service",modo_catalogo="servicos")
         self.l1.tipo_loja=kind
         self.l1.save(update_fields=["tipo_loja"])
