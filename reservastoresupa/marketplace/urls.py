@@ -1,3 +1,4 @@
+from .account_deletion import ExclusaoContaView
 from .password_recovery import PasswordRecoveryRequest, PasswordRecoveryConfirm
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
@@ -23,6 +24,7 @@ urlpatterns = [
     path("auth/cadastro/", CadastroView.as_view()),
     path("conta/", ContaView.as_view()),
     path("conta/senha/", SenhaView.as_view()),
+    path("conta/excluir/", ExclusaoContaView.as_view(), name="excluir-conta"),
     path("carrinhos/", CarrinhosView.as_view()),
     path("carrinhos/<int:loja_id>/", CarrinhoView.as_view()),
     path("carrinhos/<int:loja_id>/itens/", ItensCarrinhoView.as_view()),

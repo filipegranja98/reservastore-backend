@@ -14,7 +14,7 @@ def lojas_publicas():
 
 
 class Loja(models.Model):
-    dono = models.OneToOneField(User, on_delete=models.CASCADE)
+    dono = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     nome = models.CharField(max_length=100)
     modalidade_catalogo = models.CharField(max_length=10, blank=True, default="", choices=[("produtos", "Loja de produtos"), ("servicos", "Prestador de serviços")], verbose_name="Perfil da loja", help_text="Se não selecionado, segue o tipo de loja já cadastrado.")
     tipo_loja = models.ForeignKey("TipoLoja", on_delete=models.PROTECT, null=True, blank=True, related_name="lojas", verbose_name="Tipo de loja")
